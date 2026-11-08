@@ -41,8 +41,9 @@
   --color-secondary: #000098;
   --color-danger: #c80000;
   --color-success: #00c800;
-  --color-inactive: #ededed;
+  --color-inactive: #d4d4d4;
   --color-active: #053e89;
+  --color-replay: #d76615;
   --border-radius: 5px;
 
   --padding-app-shell: 5px;
@@ -52,19 +53,17 @@
   --btn-txt-color: #fff;
   --btn-border: 2px;
 
-  --danger: #b42318;
-  /* --panel: #ffffff;
-  --panel-soft: #eef4f7;
-  --line: #032344;
-  --line-strong: #8ea0b3;
-  --text: #030447;
-  --muted: #053e89;
-  --accent: #176b87;
-  --accent-strong: rgb(15, 83, 105);
-  --accent-soft: #d9eef4;
-  --inactive: #eef0f2;
   --shadow: 0 18px 55px rgba(31, 42, 55, 0.12);
-  --main-txt-color: #00013f; */
+  --accent: #176b87;
+  --accent-soft: #d9eef4;
+  --text: #d01bb8;
+  --panel: #ffffff;
+  --panel-soft: #eef4f7;
+  --line: #682d8a;
+  --line-strong: #8ea0b3;
+  --accent-strong: rgb(11, 229, 182);
+  --inactive: #eef0f2;
+  --main-txt-color: #430e40;
 }
 
 * {
@@ -185,7 +184,7 @@ button:disabled {
 }
 
 .menu-actions button span {
-  color: var(--muted);
+  color: var(--color-secondary);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -384,7 +383,10 @@ input:focus-visible {
 
 .btn-menu-burger,
 .btn-settings,
-.btn-close {
+.btn-close,
+.btn-replay,
+.btn-edit-table,
+.btn-checked {
   width: 30px;
   height: 30px;
   border-radius: var(--border-radius);
@@ -397,7 +399,10 @@ input:focus-visible {
 
 .icon-menu-burger,
 .icon-settings,
-.icon-close {
+.icon-close,
+.icon-replay,
+.icon-edit-table,
+.icon-checked {
   width: 100%;
   object-fit: contain;
 }
@@ -489,7 +494,7 @@ input:focus-visible {
 .hint {
   min-height: 20px;
   margin: 6px 0 0;
-  color: var(--muted);
+  color: var(--color-secondary);
   font-size: 0.92rem;
 }
 
@@ -545,7 +550,7 @@ input:focus-visible {
 
 .final-winner-score {
   margin-top: 6px;
-  color: var(--muted);
+  color: var(--color-secondary);
   font-size: 1rem;
   font-weight: 800;
 }

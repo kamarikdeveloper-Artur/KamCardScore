@@ -172,7 +172,9 @@
           <p class="mariage-edit-error" id="mariageEditError" role="alert"></p>
         </div>
         <div class="mariage-table-toolbar">
-          <button class="secondary-button hidden" id="mariageReplayButton" type="button">Переграти раунд</button>
+          <button class="btn-replay hidden" id="mariageReplayButton" type="button">
+            <img class="icon-replay" src="/assets/icons/icon-arrow-restart.svg" alt="" />
+          </button>
           <span class="mariage-dealer" id="mariageDealer"></span>
         </div>
         <div class="table-wrap" aria-label="Таблиця балів Мар'яж">
@@ -214,13 +216,17 @@
           </section>
           <section class="mariage-settings-section">
             <h3>Керування</h3>
-            <button class="secondary-button mariage-settings-edit" id="mariageEditButton" type="button">
-              <img src="assets/icons/icon-edit-table.svg" alt="" />Редагувати таблицю
+            <button class="btn-edit-table mariage-settings-edit" id="mariageEditButton" type="button">
+              <img class="icon-edit-table" src="assets/icons/icon-edit-table.svg" alt="" />
             </button>
           </section>
           <div class="mariage-replay-actions">
-            <button class="secondary-button" id="mariageSettingsCloseButton" type="button">Закрити</button>
-            <button class="primary-button" id="mariageSettingsSaveButton" type="button">Зберегти</button>
+            <button class="btn-close" id="mariageSettingsCloseButton" type="button">
+              <img src="/assets/icons/icon-X-close.svg" alt="" class="icon-close" />
+            </button>
+            <button class="btn-checked" id="mariageSettingsSaveButton" type="button">
+              <img src="/assets/icons/icon-checked.svg" alt="" class="icon-checked" />
+            </button>
           </div>
         </div>
       </div>
@@ -428,7 +434,9 @@
             <div class="wheel-picker-viewport" id="pokerNumberPickerValues" role="listbox" aria-label="Кількість взяток" tabindex="0"></div>
           </div>
           <div class="number-picker-actions">
-            <button class="primary-button" id="pokerNumberPickerConfirmButton" type="button" disabled>Підтвердити</button>
+            <button class="btn-checked" id="pokerNumberPickerConfirmButton" type="button" disabled>
+              <img src="/assets/icons/icon-checked.svg" alt="" class="icon-checked" />
+            </button>
           </div>
         </div>
       </div>

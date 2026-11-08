@@ -1,7 +1,7 @@
 .mariage-action-panel {
   display: grid;
   justify-content: center;
-  /* gap: 12px; */
+  gap: 10px;
   text-align: center;
   padding: 10px;
   border: var(--btn-border) solid var(--color-danger);
@@ -283,14 +283,14 @@
 }
 
 .pending-order-score {
-  color: var(--muted);
-  background: var(--inactive);
+  color: var(--color-secondary);
+  background: var(--color-inactive);
   font-style: italic;
 }
 
 .neutral-result {
-  color: var(--muted);
-  background: var(--inactive);
+  color: var(--color-secondary);
+  background: var(--color-inactive);
 }
 
 .completed-cycle {
@@ -309,11 +309,9 @@
 .mariage-table-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   gap: 8px;
-  min-height: 36px;
-  margin: 0 2px 8px;
-  padding: 4px 8px;
+  padding: 5px;
   background: #fff;
 }
 
@@ -322,9 +320,8 @@
 }
 
 .mariage-dealer {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--color-main);
+  font-size: 1.5rem;
   font-weight: 700;
   text-align: right;
 }
