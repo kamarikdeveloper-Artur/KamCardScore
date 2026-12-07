@@ -1951,13 +1951,6 @@
     });
     elements.valueCancel.addEventListener("click", closeValueEditor);
     elements.valueSave.addEventListener("click", saveValueEdit);
-    document.querySelectorAll("[data-mariage-help]").forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        openHelp(button.dataset.mariageHelp);
-      });
-    });
     elements.helpIconClose.addEventListener("click", closeHelp);
     elements.helpClose.addEventListener("click", closeHelp);
     document.addEventListener("keydown", function (event) {

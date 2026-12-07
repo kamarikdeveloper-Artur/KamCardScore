@@ -17,7 +17,10 @@
   justify-content: space-evenly;
   gap: 10px;
   flex-wrap: wrap;
-  /* margin-top: 10px; */
+}
+
+.mariage-player-buttons {
+  margin-top: 10px;
 }
 
 /* .mariage-player-buttons button,
@@ -26,9 +29,9 @@
 } */
 
 .mariage-entry-row input {
-  width: min(220px, 100%);
-  min-height: 48px;
-  padding: 8px 10px;
+  width: min(120px, 100%);
+  /* min-height: 48px; */
+  padding: 5px 10px;
   border: var(--btn-border) solid var(--line-strong);
   border-radius: 5px;
   color: var(--text);
@@ -104,7 +107,7 @@
   display: grid;
   place-items: center;
   content: "";
-  background-image: url("/assets/icons/icon-arrow-down.svg");
+  background-image: url("../assets/icons/icon-arrow-down.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -220,34 +223,6 @@
   gap: 8px;
 }
 
-.mariage-info-button {
-  display: inline-grid;
-  width: 30px;
-  min-width: 30px;
-  height: 30px;
-  min-height: 30px;
-  padding: 0;
-  place-items: center;
-  border: var(--btn-border) solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--accent-strong);
-  background: #fff;
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1;
-  vertical-align: middle;
-}
-
-.status-label .mariage-info-button {
-  margin-left: 3px;
-}
-
-.mariage-entry-row label .mariage-info-button,
-.mariage-quick-actions .mariage-info-button {
-  width: 30px;
-  min-height: 30px;
-}
-
 .mariage-help-dialog {
   width: min(460px, 100%);
   max-height: calc(100vh - 32px);
@@ -312,7 +287,8 @@
   justify-content: space-around;
   gap: 8px;
   padding: 5px;
-  background: #fff;
+  background: var(--bg-panel);
+  border: var(--btn-border) solid var(--color-danger);
 }
 
 .mariage-table-toolbar .secondary-button {

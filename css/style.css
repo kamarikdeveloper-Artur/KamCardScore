@@ -1,6 +1,6 @@
 @font-face {
   font-family: "MyCustomFont";
-  src: url("/assets/fonts/Inter_400-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/Inter_400-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "MyCustomFont";
-  src: url("/assets/fonts/Inter_500-Medium.woff2") format("woff2");
+  src: url("../assets/fonts/Inter_500-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "MyCustomFont";
-  src: url("/assets/fonts/Inter_600-SemiBold.woff2") format("woff2");
+  src: url("../assets/fonts/Inter_600-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "MyCustomFont";
-  src: url("/assets/fonts/Inter_700-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/Inter_700-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -263,6 +263,7 @@ input:focus-visible {
 .status-label {
   color: var(--color-main);
   font-weight: 800;
+  font-size: 1.3rem;
 }
 
 .status-strip {
@@ -386,7 +387,8 @@ input:focus-visible {
 .btn-close,
 .btn-replay,
 .btn-edit-table,
-.btn-checked {
+.btn-checked,
+.btn-arrow-back {
   width: 30px;
   height: 30px;
   border-radius: var(--border-radius);
@@ -402,7 +404,8 @@ input:focus-visible {
 .icon-close,
 .icon-replay,
 .icon-edit-table,
-.icon-checked {
+.icon-checked,
+.icon-arrow-back {
   width: 100%;
   object-fit: contain;
 }

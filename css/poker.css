@@ -49,6 +49,25 @@
   font-size: clamp(1.5rem, 5vw, 2rem);
 }
 
+#pokerScoreTable {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#pokerScoreTable :is(.round-header, .round-cell, .player-header, .result-cell, .score-cell) {
+  width: auto;
+}
+
+#pokerScoreTable :is(.player-header, .result-cell) {
+  min-width: 0;
+}
+
+#pokerScoreTable .player-header {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .round-header,
 .round-cell {
   width: 50px;
@@ -347,8 +366,7 @@
 }
 
 .number-picker-player-option strong,
-.number-picker-player-option span,
-.number-picker-player-option small {
+.number-picker-player-option span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -358,11 +376,6 @@
   color: var(--color-success);
   font-size: 0.78rem;
   font-weight: 800;
-}
-
-.number-picker-player-option small {
-  color: inherit;
-  font-size: 0.72rem;
 }
 
 .wheel-picker-shell {

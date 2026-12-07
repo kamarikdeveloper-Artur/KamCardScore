@@ -23,6 +23,7 @@
   const gameMenuTitle = gameMenuPanel.querySelector("[data-role='game-title']");
   const gameMenuContinueButton = gameMenuPanel.querySelector("[data-action='continue-game']");
   const gameRegistry = document.getElementById("gameRegistry");
+  const pokerSetupPanel = document.getElementById("pokerSetupPanel");
   const pokerGamePanel = document.getElementById("pokerGamePanel");
   const pokerPlayerNameFields = document.getElementById("pokerPlayerNameFields");
   const pokerStartButton = document.getElementById("pokerStartButton");
@@ -88,7 +89,12 @@
   window.addEventListener("resize", syncRoundOrderStatusClearance);
 
   function getSelectedPlayerCount() {
-    return Number(document.querySelector("input[name='playerCount']:checked").value);
+    const selected = pokerSetupPanel.querySelector("input[name='playerCount']:checked:not(:disabled)");
+    if (selected) return Number(selected.value);
+
+    const defaultOption = pokerSetupPanel.querySelector("input[name='playerCount'][checked]");
+    defaultOption.checked = true;
+    return Number(defaultOption.value);
   }
 
   function getSelectedGameLength() {
@@ -867,12 +873,26 @@
   }
 
   function renderTable() {
+    const columns = document.createElement("colgroup");
+    const roundWidth = 10;
+    const playerWidth = (100 - roundWidth) / gameState.players.length;
+    const resultWidth = playerWidth * 0.3;
+    const scoreWidth = playerWidth - resultWidth;
+    const roundColumn = document.createElement("col");
+    roundColumn.style.width = `${roundWidth}%`;
+    columns.appendChild(roundColumn);
+
     const header = document.createElement("thead");
     const body = document.createElement("tbody");
     const headerRow = document.createElement("tr");
 
     headerRow.innerHTML = `<th class="round-header">Гра</th>`;
     gameState.players.forEach(function (player) {
+      const resultColumn = document.createElement("col");
+      const scoreColumn = document.createElement("col");
+      resultColumn.style.width = `${resultWidth}%`;
+      scoreColumn.style.width = `${scoreWidth}%`;
+      columns.append(resultColumn, scoreColumn);
       headerRow.innerHTML += `<th class="player-header" colspan="2">${escapeHtml(player.name)}</th>`;
     });
     header.appendChild(headerRow);
@@ -889,7 +909,7 @@
       body.appendChild(row);
     });
 
-    pokerScoreTable.replaceChildren(header, body);
+    pokerScoreTable.replaceChildren(columns, header, body);
   }
 
   function createRoundLabelCell(descriptor) {
@@ -1151,7 +1171,6 @@
       button.innerHTML = [
         `<strong>${escapeHtml(playerOption.name)}</strong>`,
         orderText ? `<span>${escapeHtml(orderText)}</span>` : "",
-        `<small>${escapeHtml(statusText)}</small>`,
       ].join("");
       if (playerOption.selectable && options.onPlayerSelect) {
         button.addEventListener("click", function () {
@@ -1677,7 +1696,7 @@
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
   }
 
-  document.querySelectorAll("input[name='playerCount']").forEach(function (radio) {
+  pokerSetupPanel.querySelectorAll("input[name='playerCount']").forEach(function (radio) {
     radio.addEventListener("change", renderPlayerNameFields);
   });
 
@@ -1719,6 +1738,7 @@
   });
 
   pokerStartButton.addEventListener("click", function () {
+    renderPlayerNameFields();
     gameState = createGameState();
     storage.saveGame(gameState);
     showGame();
